@@ -14,10 +14,14 @@ nav{
     width: 100%;
 }
 
+nav .dropdown-menu{
+    width: 250px;
+}
+
 @media screen and (max-width:1000px) {
-    .options{
+    /* .options{
         display: none !important;
-    }
+    } */
 }
 
 /* Prva sekcija */
@@ -25,7 +29,7 @@ nav{
 .main-section{
     position: relative;
     width: 100%;
-    height: 100vh;
+    height: calc(100vh - 70px);
 }
 
 .main-section::before{
@@ -113,3 +117,112 @@ footer{
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
     border-radius: 20px  !important;
  }
+
+
+
+
+
+
+
+
+
+
+ /* USER PROFILE */
+/* 
+*
+*
+*
+**
+*
+*/
+
+.user{
+    min-height: calc(100vh - 70px);
+}
+
+.user-profile{
+    width: 100%;
+    min-height: 90vh;
+    position: relative;
+    /* border: 2px solid black;
+    border-radius: 5%; */
+}
+
+/* .user-profile::before{
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: blur(2px);
+    opacity: 0.5;
+} */
+
+.user-profile img{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgb(255, 255, 255);
+}
+
+
+
+
+/* USER INFO PAGE */
+/* 
+*
+*
+*
+*
+*
+*
+ */
+
+ .user-info{
+     width: 100%;
+     min-height: calc(100vh - 370px);
+ }
+
+
+.user-info-link a{
+    font-size: 24px;
+    border-radius: 5px !important;
+}
+
+.modal-content{
+    border: none !important;
+}
+
+
+
+/* Inbox page */
+/* *
+*
+*
+*
+*
+*
+ */
+
+ .inbox{
+    min-height: calc(100vh - 370px);
+ }
+
+ .inbox-card{
+     width: 100%;
+     min-height: fit-content;
+     max-height: 60vh;
+     border-radius: 20px;
+     overflow-y: auto;
+ }
+
+ .inbox-card::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .inbox-card {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
