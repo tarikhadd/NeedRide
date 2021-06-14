@@ -19,10 +19,10 @@
         <div class="">
             <h4 class="m-0">Trebaš prijevoz?</h4>
         </div>
-        <div class="w-25 d-none justify-content-between options">
-            <a class="fs-5 text-decoration-none  text-light" href="transports.php">Traži</a>
-            <a class="fs-5 text-decoration-none  text-light" href="#">Ponudi</a>
-            <a class="fs-5 text-decoration-none  text-light" href="#">Logiraj se</a>
+        <div class="w-25  justify-content-between options">
+            <a class="fs-5 text-decoration-none d-none  text-light" href="transports.php">Traži</a>
+            <a class="fs-5 text-decoration-none  d-none text-light" href="#">Ponudi</a>
+            <a class="fs-5 text-decoration-none  text-light" href="profile.php">Logiraj se</a>
         </div>
     </div>
 </nav>

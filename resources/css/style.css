@@ -70,7 +70,7 @@ footer{
 
 .transports
 {
-    min-height: 100vh;
+    min-height: calc(100vh - 70px);
     position: relative;
     width: 100%;
 }
@@ -95,3 +95,21 @@ footer{
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.4), 0 6px 20px 0 rgba(0, 0, 0, 0.4);
     max-height: 170px;
 }
+/* End */
+
+
+
+
+
+/* PAGE LOGIN/REGISTER */
+/* 
+*
+*
+*
+*
+*
+ */
+ .login{
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border-radius: 20px  !important;
+ }
