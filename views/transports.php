@@ -1,9 +1,20 @@
+<?php 
+
+include('../vendor/autoload.php');
+
+// $countries = new \Tarik\Countries();
+// var_dump($countries->fetchNames());
+
+$transports = new \Tarik\Transports();
+
+?>
+
 <?php include('./page-parts/header.php') ?>
 
 
 <section class="transports d-flex justify-content-center">
     <div class="container row mt-5 d-flex justify-content-center">
-        <?php for ($i = 1; $i < 7; $i++) : ?>
+        <?php foreach($transports->transports() as $transport ): ?>
             <div class="col-lg-4 col-md-5 d-flex  flex-column bg-light p-3 m-3  text-dark rounded-3 transports-col">
                 <a href="single-transport.php" class="text-decoration-none">
                     <div class="d-flex justify-content-between text-dark w-100 row">
@@ -32,7 +43,8 @@
                 </a>
             </div>
 
-        <?php endfor; ?>
+
+        <?php endforeach; ?>
 
     </div>
 </section>

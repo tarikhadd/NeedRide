@@ -1,0 +1,16 @@
+
+{
+    "name": "tarik/need-ride",
+    "autoload": {
+        "psr-4": {
+            "Tarik\\": "classes/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Tarik Hadzic",
+            "email": "78678040+TareHadd@users.noreply.github.com"
+        }
+    ],
+    "require": {}
+}

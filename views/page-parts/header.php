@@ -24,7 +24,7 @@
                 <a class="fs-5 text-decoration-none  d-none text-light" href="#">Ponudi</a>
 
                 <div class="dropdown">
-                    <a class="fs-5 text-decoration-none  text-light" href="profile.php" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="fs-5 text-decoration-none  text-light" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                         <i style="transform:scale(1.1)" class="fas fa-user"></i>
                         <i class="fas fa-angle-down"></i>
                     </a>
@@ -46,7 +46,7 @@
                         <i class="fas fa-key"></i>
                                 Zamjeni lozinku</a>
                         </li>
-                        <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user.php">
+                        <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="login.php">
                                 <i class="fas fa-sign-out-alt"></i>
                                 Odjavi se</a>
                         </li>

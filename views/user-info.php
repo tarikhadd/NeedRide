@@ -1,4 +1,9 @@
 <?php include('./page-parts/header.php') ?>
+<?php
+require_once '../vendor/autoload.php';
+// $test = new \Tarik\Test();
+// $test->testt();
+?>
 
 <section class="user-info bg-dark d-flex justify-content-center">
     <div class="container row d-flex flex-column justify-content-center align-items-center">
