@@ -1,6 +1,5 @@
-
 {
-    "name": "tarik/need-ride",
+    "name": "tarik/needride",
     "autoload": {
         "psr-4": {
             "Tarik\\": "classes/"
