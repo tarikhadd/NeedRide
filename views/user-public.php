@@ -1,3 +1,14 @@
+<?php
+require_once '../vendor/autoload.php';
+session_start();
+// $test = new \Tarik\Test();
+// $test->testt();
+?>
+
+<?php
+ if(isset($_SESSION["name"])):
+?>
+
 <?php include('./page-parts/header.php') ?>
 
 <section class="user d-flex justify-content-center align-items-center bg-dark">
@@ -93,3 +104,13 @@
 
 
 <?php include('./page-parts/footer.php') ?>
+
+<?php
+endif;
+
+if(!isset($_SESSION["name"]))
+{
+    header("location: needride.php");
+    exit();
+}
+?>

@@ -1,0 +1,84 @@
+<?php
+
+use Tarik\Database;
+
+namespace Tarik;
+
+class Profile extends Database
+{
+    public function getdata()
+    {
+        if(isset($_GET['profile_id']))
+        {
+            $ide = $_GET['profile_id'];
+            $id = (int)$ide;
+            if(!is_numeric($ide))
+            {
+                exit();
+            }
+
+            $sql = "SELECT * FROM users WHERE id = :id";
+            $stmt = $this->connect()->prepare($sql);
+            $stmt->bindValue(':id', $id);
+            $stmt->execute();
+            $results = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if($results)
+            {
+                return $results;
+            }
+
+
+        }
+    }
+
+    public function gettransports()
+    {
+        if(isset($_GET['profile_id']))
+        {
+            $ide = $_GET['profile_id'];
+            $id = (int)$ide;
+            if(!is_numeric($ide))
+            {
+                exit();
+            }
+
+            $sql = "SELECT * FROM transports WHERE user_id = :id";
+            $stmt = $this->connect()->prepare($sql);
+            $stmt->bindValue(':id', $id);
+            $stmt->execute();
+            $results = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+            if($results)
+            {
+                return $results;
+            }
+
+
+        }
+    }
+
+    public function getimg()
+    {
+        if(isset($_GET['profile_id']))
+        {
+            $ide = $_GET['profile_id'];
+            $id = (int)$ide;
+            if(!is_numeric($ide))
+            {
+                exit();
+            }
+
+            $sql = "SELECT * FROM profile_img WHERE user_id = :id";
+            $stmt = $this->connect()->prepare($sql);
+            $stmt->bindValue(':id', $id);
+            $stmt->execute();
+            $results = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if($results)
+            {
+                return $results;
+            }
+
+
+        }
+    }
+
+}

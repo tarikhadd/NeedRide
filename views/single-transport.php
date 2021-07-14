@@ -1,5 +1,19 @@
-<?php include('./page-parts/header.php') ?>
+<?php
 
+include('../vendor/autoload.php');
+
+$login= new \Tarik\Login();
+
+session_start();
+ob_start();
+
+?>
+
+<?php
+ if(isset($_SESSION["name"])):
+?>
+
+<?php include('./page-parts/header.php') ?>
 
 <section class="transports d-flex justify-content-center">
     <div class="container row mt-5 d-flex justify-content-center align-items-center">
@@ -30,11 +44,14 @@
     </div>
 </section>
 
-
-
-
-
-
-
-
 <?php include('./page-parts/footer.php') ?>
+
+<?php
+endif;
+
+if(!isset($_SESSION["name"]))
+{
+    header("location: needride.php");
+    exit();
+}
+?>

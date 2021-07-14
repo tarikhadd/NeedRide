@@ -160,11 +160,33 @@ footer{
 } */
 
 .user-profile img{
-    width: 150px;
-    height: 150px;
+    width: 250px;
+    height: 250px;
     border-radius: 50%;
-    background: rgb(255, 255, 255);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
+
+/* .profile{
+    position: relative;
+    width: 100%;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 5%;
+}
+
+.profile::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0.5;
+
+} */
 
 
 
@@ -226,3 +248,12 @@ footer{
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
   }
+
+
+
+  /* Add ride modal form */
+  /* 
+  +
+  +
+  +
+  */

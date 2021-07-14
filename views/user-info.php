@@ -1,162 +1,173 @@
-<?php include('./page-parts/header.php') ?>
 <?php
+
+use Tarik\EditAdd;
+use Tarik\Profile;
+
 require_once '../vendor/autoload.php';
+session_start();
 // $test = new \Tarik\Test();
 // $test->testt();
+
+$info = new Profile();
+$data = $info->getdata();
+
+$edit = new EditAdd();
+$infoadd = $edit->infoAdd();
+$addpic = $edit->addProfilePic();
+$rules = $edit->rules();
+$getrules = $edit->getrules();
+$car = $edit->car();
+$carname = $edit->getcar();
 ?>
 
-<section class="user-info bg-dark d-flex justify-content-center">
-    <div class="container row d-flex flex-column justify-content-center align-items-center">
-        <div class="col-lg-6">
-            <!-- Button trigger modal -->
 
+<?php
+if (isset($_SESSION["name"])) :
+?>
 
-            <div class="list-group user-info-link text-dark">
-                <a href="#" class="list-group-item list-group-item-action mb-3" aria-current="true" 
-                data-bs-toggle="modal" data-bs-target="#slikaProfila">
-                    <i class="fas fa-plus-circle"></i>
-                    Dodaj sliku profila
-                </a>
-                <a href="#" class="list-group-item list-group-item-action mb-3" aria-current="true" 
-                data-bs-toggle="modal" data-bs-target="#info">
-                    <i class="fas fa-plus-circle"></i>
-                    Dodaj informacije o sebi
-                </a>
-                <a href="#" class="list-group-item list-group-item-action mb-3" aria-current="true"
-                data-bs-toggle="modal" data-bs-target="#pravila">
-                    <i class="fas fa-plus-circle"></i>
-                    Uredi svoja pravila putovanja
-                </a>
-                <a href="#" class="list-group-item list-group-item-action mb-3" aria-current="true"
-                data-bs-toggle="modal" data-bs-target="#vozilo">
-                    <i class="fas fa-plus-circle"></i>
-                    Dodaj naziv svog vozila
-                </a>
-            </div>
+    <?php include('./page-parts/header.php') ?>
+
+    <section class="user-info bg-dark">
 
 
 
-
-        </div>
-    </div>
-
-
-    <!-- Modal slika profila -->
-    <div class="modal fade" id="slikaProfila" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-dark">
-                    <h5 class="modal-title text-light" id="exampleModalLabel">Dodaj/zamjeni sliku profila</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body bg-dark">
-                    <form action="">
-                        <div class="input-group mb-3">
-                            <input type="file" class="form-control" id="inputGroupFile02">
-                            <label class="input-group-text" for="inputGroupFile02">Upload</label>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Sačuvaj</button>
-                    </form>
+        <div class="row w-100 d-flex justify-content-center m-0">
+            <div class="col-12 col-lg-6 col-md-8 col-sm-10">
+                <div class="bg-warning">
+                    <p id="message" class="fs-5 p-2 d-none">Popunjena polja pokazuju postojeće vrijednosti, one se mogu sačuvati ili izmjenuti!</p>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Modal informacije -->
-    <div class="modal fade" id="info" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-dark text-light">
-                    <h5 class="modal-title" id="exampleModalLabel">Dodaj/izmjeni informacije o sebi</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body bg-dark text-light">
-                    <form action="">
+
+        <div class="row w-100 d-flex justify-content-center m-0">
+            <div class="col-12 col-lg-6 col-md-8 col-sm-10">
+                <div class="bg-dark text-light">
+                    <form action="<?php $infoadd ?>" method="post">
                         <div class="mb-3">
-                            <label for="exampleFormControlInput1" class="form-label">Ime</label>
-                            <input type="text" class="form-control">
+                            <label class="form-label">Ime</label>
+                            <input type="text" name="name" value="<?php echo $data['name'] ?>" class="form-control">
                         </div>
                         <div class="mb-3">
-                            <label for="exampleFormControlInput1" class="form-label">Prezime</label>
-                            <input type="text" class="form-control">
+                            <label class="form-label">Prezime</label>
+                            <input type="text" name="surname" value="<?php echo $data['surname'] ?>" class="form-control">
                         </div>
                         <div class="mb-3">
                             <label for="exampleFormControlInput1" class="form-label">Br. Tel</label>
-                            <input type="text" class="form-control">
+                            <input type="text" name="tel" value="<?php echo $data['tel'] ?>" class="form-control">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Biografija</label>
-                            <textarea class="form-control" rows="3"></textarea>
+                            <textarea class="form-control" rows="3" name="biog"><?php echo $data['bio'] ?></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+                        <button type="submit" name="info" class="btn btn-primary">Sačuvaj</button>
                     </form>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Modal pravila -->
-    <div class="modal fade" id="pravila" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-dark text-light">
-                    <h5 class="modal-title" id="exampleModalLabel">Dodaj/izmjeni pravila u autu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <!--  -->
+        <hr class="text-light my-5">
+        <!--  -->
+
+        <div class="row w-100 d-flex justify-content-center m-0">
+            <div class="col-12 col-lg-6 col-md-8 col-sm-10">
+                <div class="bg-dark text-light">
+                    <p class="text-light fs-5">Dodaj/zamjeni sliku profila</p>
+                    <form action="<?php $addpic ?>" method="post" enctype="multipart/form-data">
+                        <div class="input-group mb-3">
+                            <input type="file" name="pic" class="form-control">
+                            <label class="input-group-text">Upload</label>
+                        </div>
+                        <button type="submit" name="img" class="btn btn-primary">Sačuvaj</button>
+                    </form>
                 </div>
-                <div class="modal-body bg-dark text-light">
-                    <form action="">
+            </div>
+        </div>
+
+        <!-- // -->
+        <hr class="text-light my-5">
+        <!-- // -->
+
+        <div class="row w-100 d-flex justify-content-center m-0">
+            <div class="col-12 col-lg-6 col-md-8 col-sm-10">
+                <div class="bg-dark text-light">
+                    <form action="<?php $rules ?>" method="post">
+                        <label class="form-label">Komunikativnost u autu (odaberi)</label>
                         <select class="form-select mb-3
-                        " aria-label="Default select example">
-                            <option selected>Društvenost</option>
+                        " aria-label="Default select example" name="rule1">
+                            <option selected value="<?php echo $getrules['rule1'] ?>"><?php echo $getrules['rule1'] ?></option>
                             <option value="Ne volim pričati">Ne volim pričati</option>
                             <option value="Volim pričati">Volim pričati</option>
                         </select>
+                        <label class="form-label">Muzika u autu (odaberi)</label>
                         <select class="form-select mb-3
-                        " aria-label="Default select example">
-                            <option selected>Muzika u autu</option>
+                        " aria-label="Default select example" name="rule2">
+                            <option selected value="<?php echo $getrules['rule2'] ?>"><?php echo $getrules['rule2'] ?></option>
                             <option value="Ne slušam muziku">Ne slušam muziku</option>
-                            <option value="Slušam pomalo">Slušam pomalo</option>
+                            <option value="Muziku slušam pomalo">Slušam pomalo</option>
                             <option value="Slušam sve">Slušam sve</option>
                         </select>
+                        <label class="form-label">Pušenje u autu (odaberi)</label>
                         <select class="form-select mb-3
-                        " aria-label="Default select example">
-                            <option selected>Pušenje u autu</option>
-                            <option value="Ne slušam muziku">U autu se ne puši</option>
-                            <option value="Slušam pomalo">U autu se puši</option>
-                            <option value="Slušam sve">Stajanje je uredu</option>
+                        " aria-label="Default select example" name="rule3">
+                            <option selected value="<?php echo $getrules['rule3'] ?>"><?php echo $getrules['rule3'] ?></option>
+                            <option value="U autu se ne puši">U autu se ne puši</option>
+                            <option value="U autu se puši">U autu se puši</option>
+                            <option value="Stajanje je uredu">Stajanje je uredu</option>
                         </select>
-                        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+                        <button type="submit" name="rules" class="btn btn-primary">Sačuvaj</button>
                     </form>
                 </div>
             </div>
         </div>
-    </div>
 
-       <!-- Modal vozilo -->
-       <div class="modal fade" id="vozilo" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-dark text-light">
-                    <h5 class="modal-title" id="exampleModalLabel">Dodaj naziv i model vozila</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body bg-dark text-light">
-                <form action="">
+        <!--  -->
+        <hr class="text-light my-5">
+        <!--  -->
+
+        <div class="row w-100 d-flex justify-content-center m-0">
+            <div class="col-12 col-lg-6 col-md-8 col-sm-10">
+                <div class="bg-dark text-light">
+                    <form action="<?php $car ?>" method="post">
                         <div class="mb-3">
-                            <label for="exampleFormControlInput1" class="form-label">Naziv</label>
-                            <input type="text" class="form-control" placeholder="npr. BMW">
+                            <label class="form-label">Naziv</label>
+                            <input type="text" name="carname" class="form-control" value="<?php echo $carname['carname'] ?>" placeholder="npr. BMW">
                         </div>
                         <div class="mb-3">
-                            <label for="exampleFormControlInput1" class="form-label">Model</label>
-                            <input type="text" class="form-control" placeholder="npr. E92">
+                            <label class="form-label">Model</label>
+                            <input name="model" type="text" class="form-control" value="<?php echo $carname['model'] ?>" placeholder="npr. E92">
                         </div>
-                        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+                        <button type="submit" name="car" class="btn btn-primary">Sačuvaj</button>
                     </form>
                 </div>
             </div>
         </div>
-    </div>
-</section>
 
 
-<?php include('./page-parts/footer.php') ?>
+
+
+    </section>
+
+    <script>
+        $div = document.getElementById("message");
+        setTimeout(function() {
+            $div.classList.remove("d-none");
+        }, 2000);
+
+        setTimeout(function() {
+            $div.classList.add("d-none");
+        }, 10000);
+    </script>
+
+    <?php include('./page-parts/footer.php') ?>
+
+
+<?php
+endif;
+
+if (!isset($_SESSION["name"])) {
+    header("location: needride.php");
+    exit();
+}
+?>

@@ -1,3 +1,13 @@
+<?php
+
+use Tarik\Login;
+
+$logout = new Login();
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,41 +27,82 @@
     <nav class="bg-dark">
         <div class="container w-100 h-100 text-light d-flex justify-content-between align-items-center">
             <div class="">
-                <a href="needride.php" class="text-decoration-none text-light"><h4 class="m-0">Trebaš prijevoz?</h4></a>
+                <a href="needride.php" class="text-decoration-none text-light">
+                    <h4 class="m-0">Trebaš prijevoz?</h4>
+                </a>
             </div>
-            <div class="w-25  justify-content-between options">
-                <a class="fs-5 text-decoration-none d-none  text-light" href="transports.php">Traži</a>
-                <a class="fs-5 text-decoration-none  d-none text-light" href="#">Ponudi</a>
+            <div class="w-25 d-flex justify-content-evenly options align-items-center">
+                <?php
+                if (!isset($_SESSION['name'])) :
+                ?>
+                    <a class="fs-5 text-decoration-none  text-light" href="login.php">Log in</a>
+                    <a class="fs-5 text-decoration-none  text-light" href="register.php">Register</a>
+                    <a class="fs-5 text-decoration-none  text-light" href="#"><i class="fas fa-car"></i></a>
 
-                <div class="dropdown">
-                    <a class="fs-5 text-decoration-none  text-light" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i style="transform:scale(1.1)" class="fas fa-user"></i>
-                        <i class="fas fa-angle-down"></i>
-                    </a>
 
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <li class="p-2"><a class="dropdown-item px-4 mb-2" href="transports.php">
-                                <i class="fas fa-car"></i>
-                                Tvoji prijevozi</a>
-                        </li>
-                        <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-info.php">
-                                <i class="far fa-user-circle"></i>
-                                Tvoje informacije</a>
-                        </li>
-                        <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="inbox.php">
-                                <i class="far fa-envelope"></i>
-                                Poruke</a>
-                        </li>
-                        <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user.php">
+
+                <?php
+                endif;
+                ?>
+
+                <?php
+                if (isset($_SESSION['name'])) :
+                ?>
+
+                    <button type="button" class="btn btn-dark bg-transparent border-none" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    <i class="fas fa-car fa-3x"></i></a>
+                    </button>
+
+
+                    <div class="dropdown">
+                        <a class="fs-5 text-decoration-none  text-light" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user fa-2x"></i>
+                            <i class="fas fa-angle-down"></i>
+                        </a>
+
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+
+                            <li class="p-2"><a class="dropdown-item px-4 " href="user.php?profile_id=<?php echo $_SESSION['id'] ?>">
+                                    <i class="fas fa-user"></i>
+                                    Moj profil</a>
+                            </li>
+                            <li class="p-2"><a class="dropdown-item px-4 mb-2" href="#">
+                                    <i class="fas fa-car"></i>
+                                    Tvoji prijevozi</a>
+                            </li>
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-info.php?profile_id=<?php echo $_SESSION['id'] ?>"">
+                                  <i class=" fas fa-info-circle"></i>
+                                    Tvoje informacije</a>
+                            </li>
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="inbox.php?profile_id=<?php echo $_SESSION['id'] ?>"">
+                                    <i class=" far fa-envelope"></i>
+                                    Poruke</a>
+                            </li>
+                            <!-- <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user.php">
                         <i class="fas fa-key"></i>
                                 Zamjeni lozinku</a>
-                        </li>
-                        <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="login.php">
-                                <i class="fas fa-sign-out-alt"></i>
-                                Odjavi se</a>
-                        </li>
-                    </ul>
-                </div>
+                        </li> -->
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-public.php?profile_id=<?php echo $_SESSION['id'] ?>">
+                                    <i class="far fa-eye"></i>
+                                    Javni prikaz</a>
+                            </li>
+
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="logout.php">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Odjavi se</a>
+                            </li>
+
+
+                    </div>
+
+
+                    <?php
+                    require "add-transport.php";
+                    ?>
+                <?php
+                endif;
+                ?>
             </div>
+
         </div>
     </nav>

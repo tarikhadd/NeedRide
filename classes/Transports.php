@@ -8,25 +8,26 @@ class Transports extends Database
 
     public function getTransports()
     {
-        if (isset($_GET['from']) && isset($_GET['where']) && isset($_GET['date'])) {
-            $from = $_GET['from'];
-            $where = $_GET['where'];
-            $date = $_GET['date'];
+        if (isset($_POST['search'])) {
+            $from = $_POST['from'];
+            $where = $_POST['where'];
+            $date = $_POST['date'];
+            $id = 0;
+            if (isset($_SESSION['id']))
+            {
+                $id = $_SESSION['id'];
+            }
 
-            if (!empty($from) && !empty($where) && !empty($date) ) {
+            if (!empty($from) && !empty($where) && !empty($date)) {
                 // $sql = "SELECT * FROM transports WHERE from_where = '$from' AND to_where = '$where' AND date = '$date' ";
                 // $stmt = $this->connect()->prepare($sql);
                 // $stmt->execute();
                 // $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                header("location: ../views/transports.php?from=$from&where=$where&date=$date");
-            } 
-            else 
-            {
+                header("location: ../views/transports.php?profile_id=$id&from=$from&where=$where&date=$date");
+            } else {
                 header('location: ../views/needride.php?error=noresults');
             }
-
-           
         }
 
         // return $results;
@@ -40,6 +41,7 @@ class Transports extends Database
             $date = $_GET['date'];
             list($y, $m, $d) = explode("-", $date);
             $now = new \DateTime();
+            $dateuser = new \DateTime($date);
 
             if (preg_match("/[^A-Za-z]/", $from)) {
                 header('location: ../views/needride.php?error=onlyletters');
@@ -55,10 +57,10 @@ class Transports extends Database
                 exit();
             }
 
-            // if($date < $now) {
-            //     header('location: ../views/needride.php?error=dateold');
-            //     exit();
-            // }
+            if($dateuser < $now) {
+                header('location: ../views/needride.php?error=dateold');
+                exit();
+            }
 
             $sql = "SELECT * FROM transports WHERE from_where = '$from' AND to_where = '$where' AND date = '$date' ";
             $stmt = $this->connect()->prepare($sql);
@@ -72,13 +74,113 @@ class Transports extends Database
             {
                 echo "
                 <div class='alert alert-danger'>
-                Nema prijevoza u trazenoj ruti
+                Nema prijevoza u trazenoj ruti 
                 </div>";
                 exit();
             }
         }        
         else{
              exit();
+        }
+
+    }
+
+    public function addTransport()
+    {
+        if (isset($_POST['addride'])) {
+
+            if (isset($_GET['profile_id'])) {
+
+                $ide = $_GET['profile_id'];
+
+            }else
+            {
+                exit();
+            }
+
+            $from = $_POST['from'];
+            $to = $_POST['to'];
+            $date = $_POST['date'];
+            $time = $_POST['time'];
+            $seats = $_POST['seats'];
+            $now = new \DateTime();
+            $dateuser = new \DateTime($date);
+
+
+            $id = (int)$ide;
+            
+            
+
+            if (empty($from) && empty($to) && empty($date) && empty($time) && empty($seats) ) {
+                
+                header("location: ../views/user.php?profile_id=$id&status=fillallfileds");
+                exit();
+            }
+            if (empty($seats) ) {
+                
+                header("location: ../views/user.php?profile_id=$id&status=fillallfileds");
+                exit();
+            } 
+            if (empty($time) ) {
+                
+                header("location: ../views/user.php?profile_id=$id&status=fillallfileds");
+                exit();
+            } 
+            if (empty($date) ) {
+                
+                header("location: ../views/user.php?profile_id=$id&status=fillallfileds");
+                exit();
+            } 
+            if (empty($to)) {
+                
+                header("location: ../views/user.php?profile_id=$id&status=fillallfileds");
+                exit();
+            }  
+
+            if($dateuser < $now) {
+                header("location: ../views/user.php?profile_id=$id&status=date");
+                exit();
+            }
+
+            if (!is_numeric($ide)) {
+                exit();
+            }
+
+            $sql = "SELECT * FROM users WHERE id = :id";
+            $statement = $this->connect()->prepare($sql);
+            $statement->bindValue(':id',$id);
+            $statement->execute();
+            $results = $statement->fetch();
+            if($results)
+            {
+                $name = $results['name'];
+            $surname = $results['surname'];
+            $tel = $results['tel'];
+            $rating = $results['rating'];
+
+            $sql = "INSERT INTO transports(user_id,name,surname,from_where,to_where,date,time,seats) 
+            VALUES (:id,:name,:surname,:from, :to, :date, :time, :seats)";
+            $statement = $this->connect()->prepare($sql);
+            $statement->bindValue(':id',$id);
+            $statement->bindValue(':name',$name);
+            $statement->bindValue(':surname',$surname);
+            $statement->bindValue(':from',$from);
+            $statement->bindValue(':to',$to);
+            $statement->bindValue(':date',$date);
+            $statement->bindValue(':time',$time);
+            $statement->bindValue(':seats',$seats);
+            $statement->execute();
+            header("location: user.php?profile_id=$id&status=successfulyadded");
+            exit();
+            }else
+            {
+                header("location: user.php?profile_id=$id&status=somethingwentwrong");
+                exit();
+            }
+            
+
+
+           
         }
 
     }

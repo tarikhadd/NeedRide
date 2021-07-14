@@ -1,5 +1,7 @@
 <?php 
 
+session_start();
+
 include('../vendor/autoload.php');
 
 $countries = new \Tarik\Countries();
@@ -11,13 +13,13 @@ $transports->getTransports();
 
 ?>
 
-<?php include('./page-parts/header.php') ?>
+<?php include('./page-parts/header.php')  ?>
 
 
 <section class="main-section d-flex justify-content-center align-items-center">
 
     <div class="search">
-        <form class="" action="<?php  ?>">
+        <form method="POST" action="<?php $transports->getTransports(); ?>" class="">
             <div class="form-floating mb-3">
                 <input type="text" class="form-control shadow" id="floatingInput" name="from" placeholder="Odakle idem">
                 <label for="floatingInput">Odakle idem</label>
@@ -31,7 +33,7 @@ $transports->getTransports();
                 <label for="date">Kad?</label>
             </div>
 
-            <button type="submit" class="btn btn-primary position-relative">Pretraži</button>
+            <button type="submit" name="search" class="btn btn-primary position-relative">Pretraži</button>
             <!-- <a href="transports.php" class="btn btn-primary position-relative w-100">Traži</a> -->
         </form>
     </div>

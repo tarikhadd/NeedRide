@@ -1,105 +1,154 @@
-<?php include('./page-parts/header.php') ?>
+<?php
 
-<section class="user d-flex justify-content-center align-items-center bg-dark">
-    <div class="container-sm user-profile text-light bg-dark d-flex flex-column align-items-center">
+require "../vendor/autoload.php";
+session_start();
+ob_start();
 
 
-        <div class="row w-100 mt-4">
-            <div class="col-12">
-                <h4 class="fw-lighter">PROFIL</h4>
-                <hr>
+use Tarik\Profile;
+use Tarik\EditAdd;
+
+
+$user = new Profile();
+$data = $user->getdata();
+$img =  $user->getimg();
+// OVO JE KLASA PROFIL I VIDIS OVDJE ONA VUCE SLIKU I O USERU
+
+$transports = new Profile();
+$t = $transports->gettransports();
+// METODE KOJE PRIKAZUJU TRANSPORTE KOJE SI OBJAVIO
+
+$about = new EditAdd();
+$rules = $about->getrules();
+// METODE KOJE POKAZUJU USER INFO
+
+?>
+
+<?php
+if (isset($_SESSION["name"])) :
+?>
+
+
+    <?php include('./page-parts/header.php') ?>
+
+    <section class="user d-flex justify-content-center align-items-center bg-dark">
+        <div class="container-sm user-profile text-light bg-dark d-flex flex-column align-items-center">
+
+
+            <div class="row w-100 mt-4">
+                <div class="col-12">
+                    <h4 class="fw-lighter">PROFIL</h4>
+                    <hr>
+                </div>
             </div>
-        </div>
-        <div class="row mt-5">
-            <div class="col-8 w-100">
-                <div class="row mb-5">
-                    <div class="col-12 d-flex flex-column align-items-center">
-                        <div class="mb-4">
-                            <img src="https://cdn.mos.cms.futurecdn.net/6h8C6ygTdR2jyyUxkALwsc-1200-80.jpg" alt="">
+            <div class="row mt-5">
+                <div class="col-8 w-100">
+                    <div class="row mb-5">
+                        <div class="col-12 d-flex flex-column align-items-center">
+                            <div class="mb-4" style="text-align: center;">
+                                <img class="" src="<?php echo $img['image']; ?>" alt="">
+
+                            </div>
+
+                            <h3><?php
+                                echo $data['name'];
+                                echo ' ';
+                                echo $data['surname'];
+                                ?></h3>
 
                         </div>
+                    </div>
 
-                        <h3>Zdravo User</h3>
+                </div>
+            </div>
+
+            <div class="row w-100 d-flex justify-content-between">
+                <div class="col-lg-4">
+                    <div class="d-flex flex-column mb-4">
+                        <h4>PONUDI PRIJEVOZ</h4>
+                        <hr>
+                        <a href="#" class="text-decoration-none mb-4 text-light"><i class="fas fa-car"></i> Objavi novi prijevoz</a>
+                    </div>
+                    <div class="d-flex flex-column">
+                        <h4>VERIFIKUJ SVOJ PROFIL</h4>
+                        <hr>
+                        <a href="#" class="text-decoration-none mb-4">Potvrdi email</a>
+                        <a href="#" class="text-decoration-none mb-4">Potvrdi tel</a>
+                    </div>
+                    <div class="d-flex flex-column mt-5">
+                        <h4 class="mb-4">TVOJE INFORMACIJE</h4>
+                        <a href="user-info.php?profile_id=<?php echo $_SESSION['id'] ?>" class="text-decoration-none mt-2 mb-0 text-light">O TEBI</a>
+                        <hr class="mt-0 mb-4 text-light">
+                        <p class="text-light">- <?php echo 'Nista jos' ?></p>
+                        <p class="text-decoration-none mt-2 mb-0">TVOJE RESTRIKCIJE/PRAVILA</p>
+                        <hr class="text-light mt-0 mb-4">
+                        <p class="text-light">- <?php echo $rules['rule1'] ?></p>
+                        <p class="text-light">- <?php echo $rules['rule2'] ?></p>
+                        <p class="text-light">- <?php echo $rules['rule3'] ?></p>
 
                     </div>
                 </div>
 
-            </div>
-        </div>
-
-        <div class="row w-100 d-flex justify-content-between">
-            <div class="col-lg-4">
-            <div class="d-flex flex-column mb-4">
-                    <h4>PONUDI PRIJEVOZ</h4>
-                    <hr>
-                    <a href="#" class="text-decoration-none mb-4 text-light"><i class="fas fa-car"></i> Objavi novi prijevoz</a>
-                </div>
-                <div class="d-flex flex-column">
-                    <h4>VERIFIKUJ SVOJ PROFIL</h4>
-                    <hr>
-                    <a href="#" class="text-decoration-none mb-4">Potvrdi email</a>
-                    <a href="#" class="text-decoration-none mb-4">Potvrdi tel</a>
-                </div>
-                <div class="d-flex flex-column mt-5">
-                    <h4>UREDI SVOJ PROFIL</h4>
-                    <hr>
-                    <a href="#" class="text-decoration-none mb-4">Dodaj o sebi</a>
-                    <a href="#" class="text-decoration-none mb-4">Tvoje restrikcije</a>
-                </div>
-            </div>
-
-            <div class="col-lg-7">
-                <div>
-                    <h4>
-                        <i class="far fa-envelope"></i>
-                        Tvoje poruke
-                    </h4>
-                    <ul class="list-group bg-dark text-light">
-                        <li class="list-group-item mb-1">An item</li>
-                        <li class="list-group-item mb-1">An item</li>
-                        <li class="list-group-item mb-1">An item</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="mt-5">
-                        <i class="fas fa-car"></i>
-                        TVOJI AKTIVNI PRIJEVOZI
-                    </h4>
-                </div>
-                <?php for ($i = 0; $i < 2; $i++) : ?>
-                    <div class="col-12 d-flex mb-4  flex-column bg-light p-3  text-dark rounded-3 transports-col">
-                        <div class="d-flex justify-content-between text-dark w-100 row">
-                            <div class="col-5">
-                                <h4>Bosna</h4>
-                                <p>Cazin</p>
-                            </div>
-                            <div class="col-2 d-flex justify-content-center align-items-center">
-                                <i style="transform: scale(1.4);" class="fas fa-arrow-circle-right"></i>
-                            </div>
-                            <div class="col-5 ">
-                                <h4>Luxemburg</h4>
-                                <p>City</p>
-                            </div>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <div>
-                                <a href="#" class="text-decoration-none text-dark">Tarik Hadzic</a>
-                                <p>17:00h</p>
-                            </div>
-                            <div>
-                                <p class="m-0"><i class="fas fa-star"></i> 4.7</p>
-                                <p>12.03.2021.</p>
-                            </div>
-                        </div>
+                <div class="col-lg-7">
+                    <div>
+                        <h4>
+                            <i class="far fa-envelope"></i>
+                            Tvoje poruke
+                        </h4>
+                        <ul class="list-group bg-dark text-light">
+                            <li class="list-group-item mb-1">An item</li>
+                            <li class="list-group-item mb-1">An item</li>
+                            <li class="list-group-item mb-1">An item</li>
+                        </ul>
                     </div>
-                <?php endfor; ?>
+
+                    <div>
+                        <h4 class="mt-5">
+                            <i class="fas fa-car"></i>
+                            TVOJI AKTIVNI PRIJEVOZI
+                        </h4>
+                    </div>
+                    <?php foreach ($t as $transport) : ?>
+                        <div class="col-12 d-flex mb-4  flex-column bg-light p-3  text-dark rounded-3 transports-col">
+                            <div class="d-flex justify-content-between text-dark w-100 row">
+                                <div class="col-5">
+                                    <h4><?php echo $transport['from_where']; ?></h4>
+                                    <!-- <p>Cazin</p> -->
+                                </div>
+                                <div class="col-2 d-flex justify-content-center align-items-center">
+                                    <i style="transform: scale(1.4);" class="fas fa-arrow-circle-right"></i>
+                                </div>
+                                <div class="col-5 ">
+                                    <h4><?php echo  $transport['to_where']; ?></h4>
+                                    <!-- <p>City</p> -->
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <!-- <a href="#" class="text-decoration-none text-dark">Tarik Hadzic</a> -->
+                                    <p><?php echo $transport['time']; ?></p>
+                                </div>
+                                <div>
+                                    <p class="m-0"><i class="fas fa-star"></i> 4.7</p>
+                                    <p><?php echo $transport['date']; ?></p>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
             </div>
+
         </div>
-
-    </div>
-</section>
+    </section>
 
 
 
-<?php include('./page-parts/footer.php') ?>
+    <?php include('./page-parts/footer.php') ?>
+
+<?php
+endif;
+
+if (!isset($_SESSION["name"])) {
+    header("location: needride.php");
+}
+?>

@@ -39,6 +39,8 @@ class Login extends Database
             $statement->bindValue(':email', $email);
             $statement->execute();
             $results = $statement->fetch();
+            $name = $results["name"];
+            $id = $results["id"];
 
             if (!$results)
             {
@@ -49,7 +51,10 @@ class Login extends Database
             $verify=password_verify($password, $results['password']);
 
             if ($verify) {
-                header('location:../views/login.php?error=eevega');
+                session_start();
+                $_SESSION["name"]= $name;
+                $_SESSION['id'] = $id;
+                header("location:../views/user.php?profile_id=$id");
                 exit();
                 
             } else{
@@ -59,5 +64,12 @@ class Login extends Database
 
 
         }
+    }
+
+    public function logout()
+    {
+        header("location:../views/logout.php");
+        exit();
+
     }
 }

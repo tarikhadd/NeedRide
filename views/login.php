@@ -4,7 +4,13 @@ include('../vendor/autoload.php');
 
 $login= new \Tarik\Login();
 
+session_start();
+ob_start();
 
+?>
+
+<?php
+ if(!isset($_SESSION["name"])):
 ?>
 
 
@@ -37,3 +43,12 @@ $login= new \Tarik\Login();
 
 
 <?php include('./page-parts/footer.php') ?>
+
+<?php
+endif;
+
+if(isset($_SESSION["name"]))
+{
+    header("location: needride.php");
+}
+?>

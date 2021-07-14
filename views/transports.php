@@ -6,7 +6,8 @@ include('../vendor/autoload.php');
 // var_dump($countries->fetchNames());
 
 $transports = new \Tarik\Transports();
-
+ob_start();
+session_start();
 ?>
 
 <?php include('./page-parts/header.php') ?>
