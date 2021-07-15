@@ -185,4 +185,27 @@ class Transports extends Database
 
     }
 
+    public function singleTransport()
+    {
+        if(isset($_GET['id']))
+        {
+            $ide = $_GET['id'];
+            $id = (int)$ide;
+
+            if(is_numeric($id))
+            {
+                $sql = "SELECT * FROM transports WHERE id = :id ";
+                $stmt = $this->connect()->prepare($sql);
+                $stmt->bindValue(':id',$id);
+                $stmt->execute();
+                $results = $stmt->fetch(PDO::FETCH_ASSOC);
+                if($results)
+                {
+                   return $results;
+                }
+                
+            }
+        }
+    }
+
 }

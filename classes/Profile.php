@@ -42,7 +42,7 @@ class Profile extends Database
                 exit();
             }
 
-            $sql = "SELECT * FROM transports WHERE user_id = :id";
+            $sql = "SELECT * FROM transports WHERE user_id = :id ORDER BY date DESC LIMIT 3";
             $stmt = $this->connect()->prepare($sql);
             $stmt->bindValue(':id', $id);
             $stmt->execute();
