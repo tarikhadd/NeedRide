@@ -1,7 +1,5 @@
 <?php
 
-use Tarik\Database;
-
 namespace Tarik;
 
 class Profile extends Database
@@ -80,5 +78,8 @@ class Profile extends Database
 
         }
     }
+
+
+
 
 }

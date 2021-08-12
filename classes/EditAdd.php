@@ -157,7 +157,7 @@ class EditAdd extends Database{
                 if(!$results)
                 {
                     $sql = "INSERT INTO user_rules(user_id,rule1,rule2,rule3) 
-                    VALUES (1,'$rule1','$rule2','$rule3')";
+                    VALUES ('$id','$rule1','$rule2','$rule3')";
                     $statement = $this->connect()->prepare($sql);
                     $statement->execute();
                     header("location: user-info.php?profile_id=$id&status=successfulyadded");

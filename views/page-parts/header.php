@@ -82,7 +82,7 @@ $logout = new Login();
                         <i class="fas fa-key"></i>
                                 Zamjeni lozinku</a>
                         </li> -->
-                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-public.php?profile_id=<?php echo $_SESSION['id'] ?>">
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-public.php?public_view_id=<?php echo $_SESSION['id'] ?>">
                                     <i class="far fa-eye"></i>
                                     Javni prikaz</a>
                             </li>

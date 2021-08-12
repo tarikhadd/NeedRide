@@ -94,8 +94,8 @@ class Register extends Database
             // Adding to database
 
             {
-                $sql = "INSERT INTO users(name,surname,city,years,password,email) 
-                VALUES (:name,:surname,:city,:years,:hashed_password,:email)";
+                $sql = "INSERT INTO users(name,surname,city,age,password,email,tel,bio,rating) 
+                VALUES (:name,:surname,:city,:years,:hashed_password,:email,0,'empty',0)";
                 $statement = $this->connect()->prepare($sql);
                 $statement->bindValue(':name', $name);
                 $statement->bindValue(':surname', $surname);
@@ -104,11 +104,12 @@ class Register extends Database
                 $statement->bindValue(':hashed_password', $hashed_password);
                 $statement->bindValue(':email', $email);
                 $statement->execute();
+                    
+            
+                header('location: ../views/login.php?status=uspjesno');
+                exit();
             }
-            
-            
-        header('location: ../views/login.php?status=uspjesno');
-        exit();
+        
 
         }
     }
