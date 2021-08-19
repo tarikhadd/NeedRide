@@ -34,7 +34,6 @@ if (isset($_SESSION["name"])) :
     <section class="user d-flex justify-content-center align-items-center bg-dark">
         <div class="container-sm user-profile text-light bg-dark d-flex flex-column align-items-center">
 
-
             <div class="row w-100 mt-4">
                 <div class="col-12">
                     <h4 class="fw-lighter">PROFIL</h4>
@@ -46,7 +45,7 @@ if (isset($_SESSION["name"])) :
                     <div class="row mb-5">
                         <div class="col-12 d-flex flex-column align-items-center">
                             <div class="mb-4" style="text-align: center;">
-                                <img class="" src="<?php echo $img['image']; ?>" alt="">
+                                <img class="" src="<?php echo $img; ?>" alt="">
 
                             </div>
 
@@ -79,7 +78,7 @@ if (isset($_SESSION["name"])) :
                         <h4 class="mb-4">TVOJE INFORMACIJE</h4>
                         <a href="user-info.php?profile_id=<?php echo $_SESSION['id'] ?>" class="text-decoration-none mt-2 mb-0 text-light">O TEBI</a>
                         <hr class="mt-0 mb-4 text-light">
-                        <p class="text-light">- <?php echo 'Nista jos' ?></p>
+                        <p class="text-light">- <?php  echo $data['bio']; ?></p>
                         <p class="text-decoration-none mt-2 mb-0">TVOJE RESTRIKCIJE/PRAVILA</p>
                         <hr class="text-light mt-0 mb-4">
                         <p class="text-light">- <?php echo $rules['rule1'] ?></p>
@@ -95,20 +94,24 @@ if (isset($_SESSION["name"])) :
                             <i class="far fa-envelope"></i>
                             Tvoje poruke
                         </h4>
-                        <ul class="list-group bg-dark text-light">
+                        <p class="fs-4 bg-light text-dark d-flex justify-content-center">Ova opcija trenutno nije dostupna.</p>
+                        <!-- <ul class="list-group bg-dark text-light">
                             <li class="list-group-item mb-1">An item</li>
                             <li class="list-group-item mb-1">An item</li>
                             <li class="list-group-item mb-1">An item</li>
-                        </ul>
+                        </ul> -->
                     </div>
 
                     <div>
                         <h4 class="mt-5">
                             <i class="fas fa-car"></i>
-                            TVOJI AKTIVNI PRIJEVOZI
+                            TVOJI PRIJEVOZI
                         </h4>
                     </div>
-                    <?php foreach ($t as $transport) : ?>
+                    <?php
+
+                    if(!($t===false)) :
+                    foreach ($t as $transport) : ?>
                         <div class="col-12 d-flex mb-4  flex-column bg-light p-3  text-dark rounded-3 transports-col">
                             <div class="d-flex justify-content-between text-dark w-100 row">
                                 <div class="col-5">
@@ -135,6 +138,7 @@ if (isset($_SESSION["name"])) :
                             </div>
                         </div>
                     <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
             </div>
 

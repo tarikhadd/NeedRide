@@ -24,9 +24,9 @@ class Transports extends Database
                 // $stmt->execute();
                 // $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                header("location: ../views/transports.php?profile_id=$id&from=$from&where=$where&date=$date");
+                header("location: ../views/transports.php?search&profile_id=$id&from=$from&where=$where&date=$date");
             } else {
-                header('location: ../views/needride.php?error=noresults');
+                header('location: ../views/needride.php?search&error=noresults');
             }
         }
 
@@ -44,21 +44,21 @@ class Transports extends Database
             $dateuser = new \DateTime($date);
 
             if (preg_match("/[^A-Za-z]/", $from)) {
-                header('location: ../views/needride.php?error=onlyletters');
+                header('location: ../views/needride.php?search&error=onlyletters');
                 exit();
             }
             else if (preg_match("/[^A-Za-z]/", $where)) {
-                header('location: ../views/needride.php?error=onlyletters');
+                header('location: ../views/needride.php?search&error=onlyletters');
                 exit();
             }
  
             if(checkdate($m,$d,$y)=== false) {
-                header('location: ../views/needride.php?error=dateinvalid');
+                header('location: ../views/needride.php?search&error=dateinvalid');
                 exit();
             }
 
             if($dateuser < $now) {
-                header('location: ../views/needride.php?error=dateold');
+                header('location: ../views/needride.php?search&error=dateold');
                 exit();
             }
 
@@ -72,18 +72,26 @@ class Transports extends Database
             }
             else
             {
-                echo "
-                <div class='alert alert-danger'>
-                Nema prijevoza u trazenoj ruti 
+                echo
+                "<img style='max-width:462px;max-height:540px' class='img-fluid '
+                src='../files/images/no_transports/392-3923516_minion-concerned-stuart-minion-png-transparent-png-removebg-preview.png' alt=''''>
+                
+
+                <div class='d-flex justify-content-center align-items-center'>
+                <a href='needride.php?search' class='btn btn-lg btn-warning'>Nazad</a>
                 </div>";
                 exit();
             }
-        }        
+        } 
+
         else{
-             exit();
-        }
+        header('location: ../views/needride?search.php');
+        exit();
+        } 
 
     }
+
+  
 
     public function addTransport()
     {
@@ -170,6 +178,7 @@ class Transports extends Database
             $statement->bindValue(':time',$time);
             $statement->bindValue(':seats',$seats);
             $statement->execute();
+        
             header("location: user.php?profile_id=$id&status=successfulyadded");
             exit();
             }else

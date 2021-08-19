@@ -5,7 +5,6 @@ include('../vendor/autoload.php');
 $login= new \Tarik\Login();
 
 session_start();
-ob_start();
 
 ?>
 
@@ -21,14 +20,16 @@ ob_start();
 
         <div class="card p-4 login" style="height: fit-content;">
             <h4 class="text-center w-100 mb-4">Log in</h4>
-            <form class="" action="<?php $login->login(); ?>" method="post">
+            <form class="" id="login" action="<?php $login->login(); ?>" method="post">
                 <div class="form-floating mb-3">
-                    <input type="email" name="email" class="form-control shadow" placeholder="primjer@primjer.com">
+                    <input type="email" name="email" id="email" class="form-control shadow" placeholder="primjer@primjer.com">
                     <label>Email</label>
+                    <p class="text-danger" id="emailerror"></p>
                 </div>
                 <div class="form-floating">
-                    <input type="password" name="password" class="form-control shadow-lg mb-3" placeholder="password">
+                    <input type="password" name="password" id="pass" class="form-control shadow-lg" placeholder="password">
                     <label>Password</label>
+                    <p class="text-danger" id="passerror"></p>
                 </div>
                 <button type="submit" name="login" class="btn btn-primary w-100 mb-3">Log in</button>
 
@@ -38,6 +39,8 @@ ob_start();
 
 
     </section>
+
+    <script src="../resources/JS/login.js"></script>
 
 
 

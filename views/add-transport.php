@@ -22,7 +22,7 @@ $add = $addride->addTransport();
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-            <form class="text-dark ride" action="<?php $add ?>" method="POST">
+            <form id="add-ride" class="text-dark ride" action="<?php $add ?>" method="POST">
 
                 <div class="form-floating">
                     <input type="text" class="form-control shadow-lg mb-0" id="from" name="from">
@@ -45,7 +45,7 @@ $add = $addride->addTransport();
                     <div  class="form-text mb-3 bg-warning p-1  text-dark mb-3">Vazno! AM je za jutarnje vrijeme dok je PM za poslijepodnevno</div>
                 </div>
                 <div class="form-floating">
-                    <input type="number" min="1" class="form-control shadow-lg mb-3" name="seats" id="seats">
+                    <input type="number" class="form-control shadow-lg mb-3" name="seats" id="seats">
                     <label>Koliko imate slobodnih mjesta</label>
                 </div>
                 <button type="submit" name="addride" class="btn btn-primary position-relative w-100 mb-3">Objavi prijevoz</button>
@@ -58,6 +58,8 @@ $add = $addride->addTransport();
         </div>
     </div>
 </div>
+
+<script src="../resources/JS/add-transport.js"></script>
 
 <?php
 endif;

@@ -257,3 +257,11 @@ footer{
   +
   +
   */
+
+
+  .validationfalse
+  {
+      border: 2px solid rgba(233, 44, 44, 0.712) !important;
+      background: rgb(233, 209, 209) !important;
+  }
+

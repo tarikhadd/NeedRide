@@ -36,7 +36,7 @@ $transports = $data->activeTransports();
                 <div class="row mb-5">
                     <div class="col-12 d-flex flex-column align-items-center">
                         <div class="mb-4">
-                            <img src="<?php echo $profileimg['image']; ?>" alt="">
+                            <img src="<?php echo $profileimg ?>" alt="">
 
                         </div>
                         <h3><?php echo $infodata['name']; ?> <?php echo $infodata['surname']; ?></h3>
@@ -80,11 +80,15 @@ $transports = $data->activeTransports();
                 <div>
                     <h4 class="">
                         <i class="fas fa-car"></i>
-                        AKTIVNI PRIJEVOZI
+                        PRIJEVOZI
                     </h4>
                 </div>
-                <?php foreach($transports as $activeTransports) : ?>
-                    <a href="single-transport.php?id=<?php echo $activeTransports['id']; ?>"" class="text-decoration-none">
+                <?php 
+
+                if(!($transports===false)):
+                
+                foreach($transports as $activeTransports) : ?>
+                    <a href="single-transport.php?id=<?php echo $activeTransports['id']; ?>" class="text-decoration-none">
                     <div class="col-12 d-flex mb-4  flex-column bg-light p-3  text-dark rounded-3 transports-col">
                             <div class="d-flex justify-content-between text-dark w-100 row">
                                 <div class="col-5">
@@ -112,8 +116,11 @@ $transports = $data->activeTransports();
                         </div>
                     </a>
                 <?php endforeach; ?>
+                <?php
+                endif;
+                ?>
                 <div>
-                    <button class="btn btn-primary">
+                    <button class="btn btn-primary disabled mt-5">
                         <i class="far fa-envelope"></i>
                         Pošalji poruku
                     </button>

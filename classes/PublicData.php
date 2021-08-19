@@ -4,6 +4,8 @@ namespace Tarik;
 
 class PublicData extends Database
 {
+    public $profile_stock = '../files/images/profile/profile.jpg';
+
     public function getdatapublic()
     {
         if(isset($_GET['public_view_id']))
@@ -47,7 +49,11 @@ class PublicData extends Database
             $results = $stmt->fetch(\PDO::FETCH_ASSOC);
             if($results)
             {
-                return $results;
+                return $results['image'];
+            }
+            if(!$results)
+            {
+                return $this->profile_stock;
             }
 
 
@@ -99,6 +105,10 @@ class PublicData extends Database
             if($results)
             {
                 return $results;
+            }
+            if (!$results)
+            {
+                return false;
             }
 
 

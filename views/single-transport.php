@@ -1,12 +1,12 @@
 <?php
-
+session_start();
 include('../vendor/autoload.php');
 
 $transportinfo = new \Tarik\Transports();
 $info = $transportinfo->singleTransport();
 
-session_start();
-ob_start();
+
+
 
 ?>
 
@@ -24,7 +24,7 @@ if (isset($_SESSION["name"])) :
                 <div class="col-lg-6 ">
                     <h4>Putuje iz <?php echo $info['from_where']; ?> u <?php echo $info['to_where']; ?></h4>
                     <hr>
-                    <h4>Cijena prevoza je: 15eur</h4>
+                    <h4>Cijena prevoza je: </h4>
                     <hr>
                     <h4>Rating je: <?php ?></h4>
                     <hr>
@@ -37,17 +37,17 @@ if (isset($_SESSION["name"])) :
                     <hr>
                     <h4>Datum: <?php echo $info['date']; ?></h4>
                     <hr>
-                    <h4>Vozilo je: Golf 2</h4>
+                    <h4>Vozilo je: </h4>
                     <hr>
                     <h4>
-                        Zakaži prijevoz na: 06043553231
+                        Zakaži prijevoz na: 
                     </h4>
                     <hr>
                 </div>
 
                 <div class="col-12 d-flex justify-content-center">
                     <a href="user-public.php?public_view_id=<?php echo $info['user_id']; ?>">
-                        <h4>Pogledajte profil od Tarik</h4>
+                        <h4>Pogledajte profil od <?php echo $info['name']; ?></h4>
                     </a>
                 </div>
 
@@ -62,7 +62,7 @@ if (isset($_SESSION["name"])) :
 endif;
 
 if (!isset($_SESSION["name"])) {
-    header("location: needride.php");
+    header("location: login.php");
     exit();
 }
 ?>

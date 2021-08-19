@@ -1,11 +1,8 @@
-<?php 
-
+<?php
+include('../vendor/autoload.php');
 session_start();
 
-include('../vendor/autoload.php');
 
-$countries = new \Tarik\Countries();
-// var_dump($countries->fetchNames());
 
 $transports = new \Tarik\Transports();
 $transports->getTransports();
@@ -16,13 +13,18 @@ $transports->getTransports();
 <?php include('./page-parts/header.php')  ?>
 
 
+<section class="main-section d-flex justify-content-center align-items-center w-100">
 
-<section class="main-section d-flex justify-content-center align-items-center">
+    <div class="d-none">
+        <form method="" action="<?php //$transports->getTransports(); 
+                                ?>">
 
+        </form>
+    </div>
     <div class="search">
-        <form method="POST" action="<?php $transports->getTransports(); ?>" class="">
+        <form method="post" action="<?php $transports->getTransports(); ?>">
             <div class="form-floating mb-3">
-                <input type="text" class="form-control shadow" id="floatingInput" name="from" placeholder="Odakle idem">
+                <input type="text" class="form-control shadow" name="from" id="from" placeholder="Odakle idem">
                 <label for="floatingInput">Odakle idem</label>
             </div>
             <div class="form-floating">
@@ -33,20 +35,14 @@ $transports->getTransports();
                 <input type="date" class="form-control shadow-lg mb-3" id="date" name="date" placeholder="date">
                 <label for="date">Kad?</label>
             </div>
+            <div class="text"></div>
 
             <button type="submit" name="search" class="btn btn-primary position-relative">Pretraži</button>
-            <!-- <a href="transports.php" class="btn btn-primary position-relative w-100">Traži</a> -->
         </form>
     </div>
 
+   
 </section>
-
-
-
-
-
-
-
 
 
 <?php include('./page-parts/footer.php') ?>

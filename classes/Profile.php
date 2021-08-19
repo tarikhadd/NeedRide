@@ -4,6 +4,7 @@ namespace Tarik;
 
 class Profile extends Database
 {
+    public $profile_stock = '../files/images/profile/profile.jpg';
     public function getdata()
     {
         if(isset($_GET['profile_id']))
@@ -49,6 +50,11 @@ class Profile extends Database
             {
                 return $results;
             }
+            if(!$results)
+            {
+                return false;
+            }
+
 
 
         }
@@ -72,7 +78,11 @@ class Profile extends Database
             $results = $stmt->fetch(\PDO::FETCH_ASSOC);
             if($results)
             {
-                return $results;
+                return $results['image'] ;
+            }
+            if(!$results)
+            {
+                return $this->profile_stock;
             }
 
 

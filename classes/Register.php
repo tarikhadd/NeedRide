@@ -87,29 +87,27 @@ class Register extends Database
             {
                 header('location:../views/register.php?error=emailinuse');
                 exit();
-            }else
+            }
 
             // VALIDTATION END
 
             // Adding to database
 
-            {
-                $sql = "INSERT INTO users(name,surname,city,age,password,email,tel,bio,rating) 
-                VALUES (:name,:surname,:city,:years,:hashed_password,:email,0,'empty',0)";
-                $statement = $this->connect()->prepare($sql);
-                $statement->bindValue(':name', $name);
-                $statement->bindValue(':surname', $surname);
-                $statement->bindValue(':city', $city);
-                $statement->bindValue(':years', $years);
-                $statement->bindValue(':hashed_password', $hashed_password);
-                $statement->bindValue(':email', $email);
-                $statement->execute();
-                    
-            
-                header('location: ../views/login.php?status=uspjesno');
-                exit();
-            }
-        
+
+            $sql = "INSERT INTO users(name,surname,city,age,password,email,tel,bio,rating) 
+                VALUES (:name,:surname,:city,:years,:hashed_password,:email,0,'',0)";
+            $statement = $this->connect()->prepare($sql);
+            $statement->bindValue(':name', $name);
+            $statement->bindValue(':surname', $surname);
+            $statement->bindValue(':city', $city);
+            $statement->bindValue(':years', $years);
+            $statement->bindValue(':hashed_password', $hashed_password);
+            $statement->bindValue(':email', $email);
+            $statement->execute();
+
+            header('location: ../../needride/views/login.php?status=uspjesno');
+
+            exit();
 
         }
     }
