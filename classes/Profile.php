@@ -7,9 +7,9 @@ class Profile extends Database
     public $profile_stock = '../files/images/profile/profile.jpg';
     public function getdata()
     {
-        if(isset($_GET['profile_id']))
-        {
-            $ide = $_GET['profile_id'];
+        if (isset($_SESSION['id'])) {
+
+            $ide = $_SESSION['id'];
             $id = (int)$ide;
             if(!is_numeric($ide))
             {
@@ -32,9 +32,9 @@ class Profile extends Database
 
     public function gettransports()
     {
-        if(isset($_GET['profile_id']))
-        {
-            $ide = $_GET['profile_id'];
+        if (isset($_SESSION['id'])) {
+
+            $ide = $_SESSION['id'];
             $id = (int)$ide;
             if(!is_numeric($ide))
             {
@@ -62,9 +62,9 @@ class Profile extends Database
 
     public function getimg()
     {
-        if(isset($_GET['profile_id']))
-        {
-            $ide = $_GET['profile_id'];
+        if (isset($_SESSION['id'])) {
+
+            $ide = $_SESSION['id'];
             $id = (int)$ide;
             if(!is_numeric($ide))
             {

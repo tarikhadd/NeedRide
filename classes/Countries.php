@@ -15,8 +15,7 @@ class Countries extends Database
         if (!empty($results))
         {
             return $results;
-        }else
-        {
+        } else {
             echo "
             <div class='alert alert-danger'>
             Nema prijevoza u trazenoj ruti

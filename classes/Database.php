@@ -14,16 +14,21 @@ class Database{
     {
 
         $connection = 'mysql:host=' . $this->dbHost . ';dbname=' . $this->dbName;
-        $pdo = new \PDO($connection, $this->dbUser, $this->dbPass);
-        $pdo->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);
-        if($pdo)
-        {
-            return $pdo;
-        }else
-        {
-            echo 'Provjerite vašu konekciju';
+
+        try {
+            $pdo = new \PDO($connection, $this->dbUser, $this->dbPass);
+            $pdo->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);
+
+            if ($pdo) {
+                return $pdo;
+            }
+        } catch (\PDOException $e) {
+            echo $e->getMessage();
         }
     }
+
+
+
 
     
 }

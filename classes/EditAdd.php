@@ -9,9 +9,9 @@ class EditAdd extends Database{
 
             if (isset($_POST['info'])) {
 
-                if (isset($_GET['profile_id'])) {
+                if (isset($_SESSION['id'])) {
 
-                    $ide = $_GET['profile_id'];
+                    $ide = $_SESSION['id'];
 
                 }
 
@@ -20,21 +20,15 @@ class EditAdd extends Database{
                 $tel = $_POST['tel'];
                 $bio = $_POST['biog'];
 
-                $id = (int)$ide;
-
-                if (!is_numeric($ide)) {
-                    exit();
-                }
-
                 $sql = "UPDATE users SET name = :name, surname = :surname, tel = :tel, bio = :bio  WHERE id = :id";
                 $stmt = $this->connect()->prepare($sql);
-                $stmt->bindValue(':id', $id);
+                $stmt->bindValue(':id', $ide);
                 $stmt->bindValue(':surname', $surname);
                 $stmt->bindValue(':name', $name);
                 $stmt->bindValue(':tel', $tel);
                 $stmt->bindValue(':bio', $bio);
                 $stmt->execute();
-                header("location: user-info.php?profile_id=$id");
+                header("location: user-info.php");
                 exit();
             }
 
@@ -45,9 +39,9 @@ class EditAdd extends Database{
     {
         if (isset($_POST['img'])) {
 
-            if (isset($_GET['profile_id'])) {
+            if (isset($_SESSION['id'])) {
 
-                $ide = $_GET['profile_id'];
+                $ide = $_SESSION['id'];
 
             }
 
@@ -101,7 +95,7 @@ class EditAdd extends Database{
                 $statement->bindValue(':user_id', $id);
                 $statement->bindValue(':image', $imagePath);
                 $statement->execute();
-                header("location: user-info.php?profile_id=$id&successupdated");
+                header("location: user-info.php?profile_id=$id&status=successupdated");
                 exit();
             } else 
             {
@@ -115,7 +109,7 @@ class EditAdd extends Database{
                 $statement->bindValue(':user_id', $id);
                 $statement->bindValue(':image', $imagePath);
                 $statement->execute();
-                header("location: user-info.php?profile_id=$id&status=successfulyadded");
+                header("location: user-info.php?profile_id=$id&status=successfulyaddedimg");
                 exit();
             }
             
@@ -130,9 +124,9 @@ class EditAdd extends Database{
 
             if (isset($_POST['rules'])) {
 
-                if (isset($_GET['profile_id'])) {
+                if (isset($_SESSION['id'])) {
 
-                    $ide = $_GET['profile_id'];
+                    $ide = $_SESSION['id'];
 
                 }else
                 {
@@ -185,11 +179,10 @@ class EditAdd extends Database{
     public function getrules()
     {
 
+        if (isset($_SESSION['id'])) {
 
+            $ide = $_SESSION['id'];
 
-        if (isset($_GET['profile_id'])) {
-
-            $ide = $_GET['profile_id'];
         } else {
             exit();
         }
@@ -219,9 +212,9 @@ class EditAdd extends Database{
 
             if (isset($_POST['car'])) {
 
-                if (isset($_GET['profile_id'])) {
+                if (isset($_SESSION['id'])) {
 
-                    $ide = $_GET['profile_id'];
+                    $ide = $_SESSION['id'];
 
                 }else
                 {
@@ -269,9 +262,10 @@ class EditAdd extends Database{
 
 
 
-        if (isset($_GET['profile_id'])) {
+        if (isset($_SESSION['id'])) {
 
-            $ide = $_GET['profile_id'];
+            $ide = $_SESSION['id'];
+
         } else {
             exit();
         }

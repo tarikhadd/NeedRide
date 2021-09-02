@@ -5,8 +5,7 @@ use Tarik\Profile;
 
 require_once '../vendor/autoload.php';
 session_start();
-// $test = new \Tarik\Test();
-// $test->testt();
+ob_start();
 
 $info = new Profile();
 $data = $info->getdata();
@@ -39,11 +38,16 @@ if (isset($_SESSION["name"])) :
             </div>
         </div>
 
+        <form action="" method="">
+            
+        </form>
+
 
         <div class="row w-100 d-flex justify-content-center m-0">
             <div class="col-12 col-lg-6 col-md-8 col-sm-10">
                 <div class="bg-dark text-light">
-                    <form action="<?php $infoadd ?>" method="post">
+
+                    <form action="<?php $edit->infoAdd(); ?>" method="post">
                         <div class="mb-3">
                             <label class="form-label">Ime</label>
                             <input type="text" name="name" value="<?php echo $data['name'] ?>" class="form-control">
@@ -62,6 +66,7 @@ if (isset($_SESSION["name"])) :
                         </div>
                         <button type="submit" name="info" class="btn btn-primary">Sačuvaj</button>
                     </form>
+                    
                 </div>
             </div>
         </div>
@@ -84,6 +89,7 @@ if (isset($_SESSION["name"])) :
                 </div>
             </div>
         </div>
+
 
         <!-- // -->
         <hr class="text-light my-5">

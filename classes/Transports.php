@@ -97,9 +97,9 @@ class Transports extends Database
     {
         if (isset($_POST['addride'])) {
 
-            if (isset($_GET['profile_id'])) {
+            if (isset($_SESSION['id'])) {
 
-                $ide = $_GET['profile_id'];
+                $ide = $_SESSION['id'];
 
             }else
             {
