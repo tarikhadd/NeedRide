@@ -26,20 +26,19 @@ if (isset($_SESSION["name"])) :
 
     <?php include('./page-parts/header.php') ?>
 
-    <section class="user-info bg-dark">
+    <section class="user-info bg-dark pt-4 position-relative">
 
 
-
-        <div class="row w-100 d-flex justify-content-center m-0">
-            <div class="col-12 col-lg-6 col-md-8 col-sm-10">
-                <div class="bg-warning">
-                    <p id="message" class="fs-5 p-2 d-none">Popunjena polja pokazuju postojeće vrijednosti, one se mogu sačuvati ili izmjenuti!</p>
-                </div>
+        <div class="m-3 shadow hide toast position-absolute align-items-center top-0 end-0" id="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="p-3 d-flex align-items-center justify-content-between bg-warning text-dark">
+                <p class="mb-0">Neka polja mogu biti već popunjena, to su informacije o vama od ranije.</p>
+                <button type="button" class="btn-light btn-close" id="dismiss" aria-label="Close"></button>
             </div>
         </div>
 
+
         <form action="" method="">
-            
+
         </form>
 
 
@@ -66,7 +65,7 @@ if (isset($_SESSION["name"])) :
                         </div>
                         <button type="submit" name="info" class="btn btn-primary">Sačuvaj</button>
                     </form>
-                    
+
                 </div>
             </div>
         </div>
@@ -151,21 +150,10 @@ if (isset($_SESSION["name"])) :
         </div>
 
 
-
-
     </section>
 
-    <script>
-        $div = document.getElementById("message");
-        setTimeout(function() {
-            $div.classList.remove("d-none");
-        }, 2000);
-
-        setTimeout(function() {
-            $div.classList.add("d-none");
-        }, 10000);
-    </script>
-
+ 
+    <script src="../resources/JS/toast.js"></script>
     <?php include('./page-parts/footer.php') ?>
 
 

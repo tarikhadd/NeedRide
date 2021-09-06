@@ -54,11 +54,11 @@ class Register extends Database
                 exit();
             }
 
-            if (!preg_match("/^[a-zA-Z0-9 .\/]*$/",$password))
-            {
-                header('location:../views/register.php?error=falsecharacters');
-                exit();
-            }
+            // if (!preg_match("/^[a-zA-Z0-9 .\/]*$/",$password))
+            // {
+            //     header('location:../views/register.php?error=falsecharacters');
+            //     exit();
+            // }
 
             if(empty($password))
             {

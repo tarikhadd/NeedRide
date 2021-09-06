@@ -28,22 +28,23 @@ $logout = new Login();
     include('../config/phperrors.php');
     ?>
 
-    <nav class="bg-dark">
+    <nav class="darker">
         <div class="container-md w-100 h-100 text-light d-flex justify-content-between align-items-center">
             <div class="">
                 <?php
                 if(isset($_SESSION['id'])):
                 ?>
-                <a href="needride.php?search&profile_id=<?php echo $_SESSION['id']; ?>" class="text-decoration-none text-light">
+                <a href="needride?search&profile_id=<?php echo $_SESSION['id']; ?>" class="text-decoration-none text-light">
                     <h4 class="m-0">Trebaš prijevoz? </h4>
                     <?php if(isset($_SESSION['id'])) : ?>
-                    <h4 class="text-success fs-5 mt-1">Korisnik: <?php echo($_SESSION['name']); ?></h4>
+                    <h4 class="text-secondary fs-5 mt-1">Korisnik: 
+                    <span class="text-success"><?php echo($_SESSION['name']); ?></span></h4>
                     <?php endif; ?>
                 </a>
                 <?php
                 else :
                 ?>
-                <a href="needride.php" class="text-decoration-none text-light">
+                <a href="needride" class="text-decoration-none text-light">
                     <h4 class="m-0">Trebaš prijevoz? </h4>
                     <?php if(isset($_SESSION['id'])) : ?>
                     <h4 class="text-success fs-5 mt-1">Korisnik: <?php echo($_SESSION['name']); ?></h4>
@@ -57,8 +58,8 @@ $logout = new Login();
                 <?php
                 if (!isset($_SESSION['name'])) :
                 ?>
-                    <a class="fs-5 text-decoration-none mx-3 text-light" href="login.php">Log in</a>
-                    <a class="fs-5 text-decoration-none mx-3 text-light" href="register.php">Register</a>
+                    <a class="fs-5 text-decoration-none mx-3 text-light" href="login">Log in</a>
+                    <a class="fs-5 text-decoration-none mx-3 text-light" href="register">Register</a>
 
                 <?php
                 endif;
@@ -87,7 +88,7 @@ $logout = new Login();
 
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
 
-                            <li class="p-2"><a class="dropdown-item px-4 " href="user.php?profile_id=<?php echo $_SESSION['id'] ?>">
+                            <li class="p-2"><a class="dropdown-item px-4 " href="user ?>">
                                     <i class="fas fa-user"></i>
                                     Moj profil</a>
                             </li>
@@ -95,11 +96,11 @@ $logout = new Login();
                                     <i class="fas fa-car"></i>
                                     Tvoji prijevozi</a>
                             </li>
-                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-info.php?user_info&profile_id=<?php echo $_SESSION['id'] ?>">
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-info">
                                   <i class=" fas fa-info-circle"></i>
                                     Tvoje informacije</a>
                             </li>
-                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="404.php?messages&profile_id=<?php echo $_SESSION['id'] ?>">
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="messages">
                                     <i class=" far fa-envelope"></i>
                                     Poruke</a>
                             </li>
@@ -107,12 +108,12 @@ $logout = new Login();
                         <i class="fas fa-key"></i>
                                 Zamjeni lozinku</a>
                         </li> -->
-                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-public.php?profile_id=<?php echo $_SESSION['id']?>&public_view_id=<?php echo $_SESSION['id'] ?>">
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="user-public?public_view_id=<?php echo $_SESSION['id'] ?>">
                                     <i class="far fa-eye"></i>
                                     Javni prikaz</a>
                             </li>
 
-                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="logout.php">
+                            <li class="p-2 pt-0"><a class="dropdown-item px-4 mb-2" href="logout">
                                     <i class="fas fa-sign-out-alt"></i>
                                     Odjavi se</a>
                             </li>

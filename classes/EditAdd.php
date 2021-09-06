@@ -28,7 +28,7 @@ class EditAdd extends Database{
                 $stmt->bindValue(':tel', $tel);
                 $stmt->bindValue(':bio', $bio);
                 $stmt->execute();
-                header("location: user-info.php");
+                header("location: user");
                 exit();
             }
 
@@ -47,7 +47,7 @@ class EditAdd extends Database{
 
             $img = $_FILES['pic'];
             $id = (int)$ide;
-            $max = 1200000;
+            // $max = 1200000;
 
             if (!is_numeric($ide)) {
                 exit();
@@ -68,23 +68,21 @@ class EditAdd extends Database{
             };
 
             
-            if ($_FILES['pic']['size'] > $max) 
-            {
-                exit("Uploaded file is over $max bytes.");
-            }
+            // if ($_FILES['pic']['size'] > $max) 
+            // {
+            //     exit("Uploaded file is over $max bytes.");
+            // }
 
-                
-           
                 $sql = "SELECT * FROM  profile_img  WHERE user_id='$id'";
                 $statement = $this->connect()->prepare($sql);
                 $statement->execute();
                 $results = $statement->fetch();
-                if ($results) 
-            {
-                $imagePath = '../files/images/'.$this->randName(8).'/'.$img['name'];
+            if ($results) {
+
+                $imagePath = '../files/images/' . $this->randName(8) . '/' . $img['name'];
                 mkdir(dirname($imagePath));
                 move_uploaded_file($img['tmp_name'], $imagePath);
-                
+
                 $sql = "DELETE  FROM profile_img WHERE user_id = $id";
                 $stmt = $this->connect()->prepare($sql);
                 $stmt->execute();
@@ -95,11 +93,11 @@ class EditAdd extends Database{
                 $statement->bindValue(':user_id', $id);
                 $statement->bindValue(':image', $imagePath);
                 $statement->execute();
-                header("location: user-info.php?profile_id=$id&status=successupdated");
+                header("location: user");
                 exit();
-            } else 
-            {
-                $imagePath = '../files/images/'.$this->randName(8).'/'.$img['name'];
+
+            } else {
+                $imagePath = '../files/images/' . $this->randName(8) . '/' . $img['name'];
                 mkdir(dirname($imagePath));
                 move_uploaded_file($img['tmp_name'], $imagePath);
 
@@ -109,7 +107,7 @@ class EditAdd extends Database{
                 $statement->bindValue(':user_id', $id);
                 $statement->bindValue(':image', $imagePath);
                 $statement->execute();
-                header("location: user-info.php?profile_id=$id&status=successfulyaddedimg");
+                header("location: user");
                 exit();
             }
             
@@ -154,14 +152,14 @@ class EditAdd extends Database{
                     VALUES ('$id','$rule1','$rule2','$rule3')";
                     $statement = $this->connect()->prepare($sql);
                     $statement->execute();
-                    header("location: user-info.php?profile_id=$id&status=successfulyadded");
+                    header("location: user");
                     exit();
                 }else
                 {
                     $sql = "UPDATE user_rules SET user_id = $id, rule1 = '$rule1', rule2 = '$rule2', rule3 = '$rule3'  WHERE user_id = $id";
                     $stmt = $this->connect()->prepare($sql);
                     $stmt->execute();
-                    header("location: user-info.php?profile_id=$id&status=successfulyupdated");
+                    header("location: user");
                     exit();
                 }
 
@@ -241,14 +239,14 @@ class EditAdd extends Database{
                     VALUES ($id,'$car','$model')";
                     $statement = $this->connect()->prepare($sql);
                     $statement->execute();
-                    header("location: user-info.php?profile_id=$id&status=successfulyadded");
+                    header("location: user");
                     exit();
                 }else
                 {
                     $sql = "UPDATE car SET user_id = $id, carname = '$car', model = '$model'WHERE user_id = $id";
                     $stmt = $this->connect()->prepare($sql);
                     $stmt->execute();
-                    header("location: user-info.php?profile_id=$id&status=successfulyupdated");
+                    header("location: user");
                     exit();
                 }
             }

@@ -16,13 +16,12 @@ $transports->getTransports();
 <section class="main-section d-flex justify-content-center align-items-center w-100">
 
     <div class="d-none">
-        <form method="" action="<?php //$transports->getTransports(); 
-                                ?>">
+        <form>
 
         </form>
     </div>
     <div class="search">
-        <form method="post" action="<?php $transports->getTransports(); ?>">
+        <form method="post" id="form" action="<?php $transports->getTransports(); ?>">
             <div class="form-floating mb-3">
                 <input type="text" class="form-control shadow" name="from" id="from" placeholder="Odakle idem">
                 <label for="floatingInput">Odakle idem</label>
@@ -37,12 +36,13 @@ $transports->getTransports();
             </div>
             <div class="text"></div>
 
-            <button type="submit" name="search" class="btn btn-primary position-relative">Pretraži</button>
+            <button type="submit" name="search" id="src" class="btn btn-primary position-relative">Pretraži</button>
         </form>
     </div>
 
-   
+
 </section>
 
+<script src="../resources/JS/needride.js"></script>
 
 <?php include('./page-parts/footer.php') ?>

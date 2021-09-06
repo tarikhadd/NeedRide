@@ -40,8 +40,8 @@ class Transports extends Database
             $where = $_GET['where'];
             $date = $_GET['date'];
             list($y, $m, $d) = explode("-", $date);
-            $now = new \DateTime();
-            $dateuser = new \DateTime($date);
+            $now = date('Y-m-d');
+            // $dateuser = new \DateTime($date);
 
             if (preg_match("/[^A-Za-z]/", $from)) {
                 header('location: ../views/needride.php?search&error=onlyletters');
@@ -57,7 +57,7 @@ class Transports extends Database
                 exit();
             }
 
-            if($dateuser < $now) {
+            if($date < $now) {
                 header('location: ../views/needride.php?search&error=dateold');
                 exit();
             }
