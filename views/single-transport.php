@@ -46,7 +46,7 @@ if (isset($_SESSION["name"])) :
                 </div>
 
                 <div class="col-12 d-flex justify-content-center">
-                    <a href="user-public.php?public_view_id=<?php echo $info['user_id']; ?>">
+                    <a href="user-public?public_view_id=<?php echo $info['user_id']; ?>">
                         <h4>Pogledajte profil od <?php echo $info['name']; ?></h4>
                     </a>
                 </div>

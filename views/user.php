@@ -50,10 +50,13 @@ if (isset($_SESSION["name"])) :
         <div class="container-sm user-profile text-light bg-dark d-flex flex-column align-items-center">
 
             <div class="row w-100 mt-4">
-                <div class="col-12">
+                <div class="col-12 d-flex justify-content-between">
                     <h4 class="fw-lighter">PROFIL</h4>
-                    <hr>
-                </div>
+                    <button type="button" class="btn btn-dark bg-transparent border-none mx-3" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        <i class="fas fa-car fa-3x"></i></a>
+                    </button>
+                    
+                </div><hr>
             </div>
             <div class="row mt-5">
                 <div class="col-8 w-100">

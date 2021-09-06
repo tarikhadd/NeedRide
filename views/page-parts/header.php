@@ -34,7 +34,7 @@ $logout = new Login();
                 <?php
                 if(isset($_SESSION['id'])):
                 ?>
-                <a href="needride?search&profile_id=<?php echo $_SESSION['id']; ?>" class="text-decoration-none text-light">
+                <a href="needride" class="text-decoration-none text-light">
                     <h4 class="m-0">Trebaš prijevoz? </h4>
                     <?php if(isset($_SESSION['id'])) : ?>
                     <h4 class="text-secondary fs-5 mt-1">Korisnik: 
@@ -70,11 +70,11 @@ $logout = new Login();
                 ?>
 
                 <?php
-                if(!isset($_GET['public_view_id']) && !isset($_GET['user_info']) && !isset($_GET['messages'])&& !isset($_GET['search'])) :
+                if(isset($_GET['user'])) :
                 ?>
-                    <button type="button" class="btn btn-dark bg-transparent border-none mx-3" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    <!-- <button type="button" class="btn btn-dark bg-transparent border-none mx-3" data-bs-toggle="modal" data-bs-target="#exampleModal">
                         <i class="fas fa-car fa-3x"></i></a>
-                    </button>
+                    </button> -->
                 <?php
                 endif;
                 ?>
@@ -88,7 +88,7 @@ $logout = new Login();
 
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
 
-                            <li class="p-2"><a class="dropdown-item px-4 " href="user ?>">
+                            <li class="p-2"><a class="dropdown-item px-4 " href="user">
                                     <i class="fas fa-user"></i>
                                     Moj profil</a>
                             </li>
